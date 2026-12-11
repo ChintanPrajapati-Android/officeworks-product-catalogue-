@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Node / Backend
+backend/node_modules/
+backend/dist/
+backend/coverage/
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/local.properties
+android/*.iml
+android/**/*.iml
+*.keystore
+*.jks
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
