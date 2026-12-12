@@ -1,0 +1,34 @@
+services:
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: catalogue-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: catalogue-api
+    depends_on:
+      - mailpit
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      PORT: ${PORT:-3000}
+      NODE_ENV: ${NODE_ENV:-development}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      PRODUCT_SOURCE_PROVIDER: ${PRODUCT_SOURCE_PROVIDER:-fakestore}
+      FAKE_STORE_BASE_URL: ${FAKE_STORE_BASE_URL:-https://fakestoreapi.com}
+      CATALOG_CACHE_TTL_SECONDS: ${CATALOG_CACHE_TTL_SECONDS:-300}
+      HOME_TOP_RATED_COUNT: ${HOME_TOP_RATED_COUNT:-5}
+      CATEGORY_TOP_RATED_COUNT: ${CATEGORY_TOP_RATED_COUNT:-2}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-smtp}
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SALES_INBOX_EMAIL: ${SALES_INBOX_EMAIL:-sales@catalogue.local}
+      EMAIL_FROM: ${EMAIL_FROM:-noreply@catalogue.local}
+    restart: unless-stopped

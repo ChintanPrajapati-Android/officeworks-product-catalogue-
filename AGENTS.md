@@ -16,13 +16,13 @@ This file defines the architectural, quality, and security rules for all AI tool
 - `src/container.ts`: Composition Root wiring adapters -> use cases -> routes (Dependency Inversion).
 
 ## 3. Android Architecture (`android/` — Kotlin + Jetpack Compose)
-**Pattern:** Lean MVI + Clean Architecture + SOLID (single Gradle app module with strict package boundaries).
-- `domain/`: Pure Kotlin models, focused repository interfaces (`CatalogRepository`, `EnquiryRepository`), and single-action UseCases. **Zero Android/Retrofit/Compose imports.**
-- `data/`: Retrofit API definitions, serializable DTOs, explicit DTO-to-Domain mappers, and Repository implementations bound via Hilt `@Binds`.
-- `ui/`:
-  - `ui/theme/` & `ui/components/`: Isolated Material 3 design tokens and stateless reusable components so look & feel can evolve independently.
-  - `ui/feature/<name>/`: Each feature has `<Name>Contract.kt` (`State`, `Intent`, `Effect`), `<Name>ViewModel.kt`, and stateless `<Name>Screen.kt`.
-  - Composables must never perform I/O or contain business logic; they render `State`, dispatch `Intent`, and observe one-off `Effect`s.
+**Pattern:** Lean MVI + Clean Architecture + SOLID across 6 focused Gradle modules:
+- `:domain`: Pure Kotlin (`jvm`) module — models, segregated repository interfaces (`CatalogRepository`, `EnquiryRepository`), `CatalogException`, and single-action UseCases. **Zero Android/Retrofit/Compose imports.**
+- `:core`: Shared Android MVI base (`MviViewModel<State, Intent, Effect>`).
+- `:network`: Retrofit `CatalogApiService`, `@Serializable` DTOs, `ApiExceptionMapper`, and `NetworkConfig` (injected from `:app`).
+- `:data`: Explicit DTO-to-Domain mappers and Repository implementations bound via Hilt `@Binds`.
+- `:designsystem`: Clarity Design System tokens (`ClarityColors`, `ClaritySpacing`, `ClarityRadius`), `ClarityTheme`, and stateless shopping UI components (`ClarityProductGridCard`, `ClarityFeaturedProductRowCard`, `ClaritySpecTable`, `ClaritySearchBar`).
+- `:app`: Hilt setup, `CatalogueNavGraph`, and 5 MVI feature packages (`home`, `category`, `search`, `detail`, `enquiry`). Composables render `State`, dispatch `Intent`, and observe one-off `Effect`s with zero business logic.
 
 ## 4. SOLID Rules Checklist
 - **Single Responsibility:** One UseCase per action; separate DTO mapping from network calls; separate validation from business logic.
