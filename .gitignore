@@ -2,20 +2,30 @@
 .env
 .env.local
 .env.*.local
+*.pem
+*.key
 
 # Node / Backend
 backend/node_modules/
 backend/dist/
 backend/coverage/
+*.tsbuildinfo
 
 # Android / Gradle
 android/.gradle/
+android/.kotlin/
+android/.cxx/
+android/captures/
 android/build/
-android/app/build/
+android/*/build/
 android/.idea/
 android/local.properties
 android/*.iml
 android/**/*.iml
+*.apk
+*.aab
+*.ap_
+*.dex
 *.keystore
 *.jks
 
@@ -23,3 +33,4 @@ android/**/*.iml
 .DS_Store
 Thumbs.db
 *.log
+.vscode/
